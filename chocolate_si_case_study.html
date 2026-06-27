@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Si Cacao — Product Design Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #C89B3C;
+    --gold-light: #E6C77A;
+    --gold-dim: #6B4E1E;
+    --bg-primary: #0F0F10;
+    --bg-secondary: #18181B;
+    --bg-card: #222226;
+    --text-primary: #F5F5F0;
+    --text-secondary: #A0A0A8;
+    --text-muted: #606068;
+    --border: rgba(255,255,255,0.08);
+    --border-gold: rgba(200,155,60,0.3);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.75; font-size: 16px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,15,16,0.95); backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2.5rem; display: flex; align-items: center; justify-content: space-between; height: 64px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-logo-img { height: 32px; width: auto; }
+  .nav-title { font-size: 14px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 1.75rem; }
+  .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 94vh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 5rem 5rem; position: relative; overflow: hidden;
+    background: var(--bg-primary);
+  }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+  .hero-title { font-size: clamp(3rem, 6.5vw, 5.5rem); font-weight: 700; line-height: 1.07; max-width: 840px; }
+  .hero-title span { color: var(--gold); }
+  .hero-sub { margin-top: 1.5rem; font-size: 1.1rem; color: var(--text-secondary); max-width: 580px; line-height: 1.75; }
+  .hero-tags { display: flex; gap: 8px; margin-top: 2rem; flex-wrap: wrap; }
+  .tag { padding: 5px 13px; border-radius: 100px; border: 0.5px solid var(--border-gold); font-size: 11.5px; color: var(--gold); background: rgba(200,155,60,0.07); letter-spacing: 0.02em; }
+  .hero-meta { margin-top: 3rem; display: flex; gap: 3rem; border-top: 0.5px solid var(--border); padding-top: 2rem; flex-wrap: wrap; }
+  .hero-meta-item label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
+  .hero-meta-item span { font-size: 14px; font-weight: 500; }
+  .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; background: rgba(242,169,0,0.1); color: #F2A900; border: 0.5px solid rgba(242,169,0,0.3); }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #F2A900; animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+  /* LAYOUT */
+  main { max-width: 1120px; margin: 0 auto; padding: 0 2.5rem 8rem; }
+  section { padding: 5rem 0; border-top: 0.5px solid var(--border); }
+  section:first-child { border-top: none; }
+  .section-eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 700; line-height: 1.15; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.6rem; }
+  p { color: var(--text-secondary); margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* CARDS */
+  .card { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; transition: border-color 0.25s; }
+  .card:hover { border-color: var(--border-gold); }
+  .card-gold { border-color: var(--border-gold); background: rgba(200,155,60,0.05); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+
+  .stat-card { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem; text-align: center; }
+  .stat-num { font-size: 2.25rem; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* PROCESS */
+  .process-steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 1rem; margin-top: 2rem; }
+  .step { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; }
+  .step-num { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 8px; }
+  .step-title { font-size: 13px; font-weight: 600; }
+
+  /* PERSONAS */
+  .persona { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; }
+  .persona-avatar { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg,var(--gold-dim),var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .persona-tag { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+  .tag-luxury { background: rgba(200,155,60,0.15); color: var(--gold); border: 0.5px solid var(--border-gold); }
+  .tag-healthy { background: rgba(43,182,115,0.15); color: #2BB673; border: 0.5px solid rgba(43,182,115,0.3); }
+
+  /* TABLE */
+  .journey-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+  .journey-table th { background: rgba(200,155,60,0.08); color: var(--gold); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 16px; text-align: left; border-bottom: 0.5px solid var(--border-gold); }
+  .journey-table td { padding: 14px 16px; border-bottom: 0.5px solid var(--border); vertical-align: top; font-size: 14px; color: var(--text-secondary); }
+  .journey-table tr:last-child td { border-bottom: none; }
+  .journey-table td:first-child { color: var(--text-primary); font-weight: 600; white-space: nowrap; }
+
+  /* IA */
+  .ia-root { background: var(--gold); color: #0F0F10; padding: 10px 22px; border-radius: var(--radius-md); font-weight: 700; display: inline-block; margin-bottom: 1.25rem; font-size: 15px; }
+  .ia-branches { display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 1rem; }
+  .ia-branch { background: var(--bg-card); border: 0.5px solid var(--border-gold); border-radius: var(--radius-md); padding: 1rem; }
+  .ia-branch-label { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .ia-leaf { font-size: 12px; color: var(--text-secondary); padding: 4px 0; border-top: 0.5px solid var(--border); }
+
+  /* COLOR */
+  .color-chip-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .color-chip-wrap span { font-size: 10px; color: var(--text-muted); }
+  .color-chip { width: 52px; height: 52px; border-radius: 10px; }
+
+  /* TYPE */
+  .type-row { display: flex; align-items: baseline; gap: 1.5rem; padding: 0.9rem 0; border-bottom: 0.5px solid var(--border); }
+  .type-label { font-size: 11px; color: var(--text-muted); min-width: 80px; }
+
+  /* ── TIMELINE ── */
+  .timeline-section { position: relative; margin-top: 3rem; }
+  .tl-line {
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 1px; background: var(--border-gold); transform: translateX(-50%);
+  }
+  .tl-row { display: flex; align-items: flex-start; margin-bottom: 3rem; position: relative; }
+  .tl-row:last-child { margin-bottom: 0; }
+  .tl-row.left { flex-direction: row-reverse; }
+  .tl-content {
+    width: calc(50% - 2.5rem);
+    background: var(--bg-card); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .tl-row.left .tl-content { margin-right: 2.5rem; text-align: right; }
+  .tl-row.right .tl-content { margin-left: 2.5rem; }
+  .tl-content:hover { border-color: var(--border-gold); }
+  .tl-dot {
+    position: absolute; left: 50%; top: 1.5rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--gold); border: 3px solid var(--bg-primary);
+    transform: translateX(-50%); z-index: 1; flex-shrink: 0;
+  }
+  .tl-dot.done { background: #2BB673; }
+  .tl-dot.wip  { background: var(--gold); box-shadow: 0 0 0 4px rgba(200,155,60,0.2); }
+  .tl-dot.plan { background: var(--text-muted); }
+  .tl-date { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .tl-title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+  .tl-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .tl-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 100px; margin-bottom: 8px;
+  }
+  .badge-done { background: rgba(43,182,115,0.15); color: #2BB673; }
+  .badge-wip  { background: rgba(200,155,60,0.15); color: var(--gold); }
+  .badge-plan { background: rgba(96,96,104,0.2); color: var(--text-muted); }
+
+  /* SCREENS */
+  .screen-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .screen-card { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: border-color 0.25s, transform 0.25s; }
+  .screen-card:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+  .screen-img { width: 100%; height: 240px; object-fit: cover; object-position: top; display: block; }
+  .screen-caption { padding: 1rem 1.25rem 0.25rem; font-size: 13px; font-weight: 700; }
+  .screen-desc { font-size: 12px; color: var(--text-muted); padding: 0 1.25rem 1rem; line-height: 1.55; }
+
+  /* FLOW */
+  .flow-diagram { display: flex; align-items: center; flex-wrap: wrap; margin-top: 1.25rem; gap: 0; }
+  .flow-node { background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 9px 15px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .flow-node.hl { border-color: var(--gold); color: var(--gold); }
+  .flow-arrow { color: var(--text-muted); padding: 0 6px; font-size: 16px; }
+
+  /* AI */
+  .ai-card { background: linear-gradient(135deg,rgba(200,155,60,0.07),transparent); border: 0.5px solid var(--border-gold); border-radius: var(--radius-xl); padding: 2.5rem; }
+
+  blockquote { border-left: 3px solid var(--gold); padding: 1rem 1.5rem; margin: 1.5rem 0; background: rgba(200,155,60,0.04); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 15px; color: var(--text-secondary); font-style: italic; }
+
+  /* ── MOCKUP PRESENTATION (Behance-style) ── */
+  .mockup-block {
+    margin-top: 5rem;
+    padding-top: 4rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .mockup-block:first-of-type { border-top: none; margin-top: 2rem; padding-top: 0; }
+
+  .mockup-meta {
+    display: flex; align-items: flex-start; gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .mockup-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    color: var(--gold); background: rgba(200,155,60,0.1);
+    border: 0.5px solid var(--border-gold);
+    border-radius: 6px; padding: 4px 10px;
+    white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+  }
+  .mockup-title {
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--text-primary); margin-bottom: 6px;
+  }
+  .mockup-desc {
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.7; max-width: 720px;
+  }
+
+  /* Full-width single image */
+  .mockup-img {
+    width: 100%; display: block;
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  }
+  /* Narrower for mobile-only screens */
+  .mockup-img--mobile {
+    max-width: 480px; margin: 0 auto;
+  }
+
+  /* 3-column side-by-side */
+  .mockup-trio {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .mockup-trio-item img {
+    width: 100%; display: block;
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  .mockup-trio-label {
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    text-align: center; margin-top: 10px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* 2-column pair */
+  .mockup-pair {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .mockup-pair-item img {
+    width: 100%; display: block;
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  .mockup-pair-item .mockup-trio-label { text-align: center; }
+
+  @media (max-width: 900px) {
+    nav .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr; }
+    main { padding: 0 1.25rem 4rem; }
+    .persona { grid-template-columns:1fr; }
+    .tl-line { left: 16px; }
+    .tl-row,.tl-row.left { flex-direction: column; }
+    .tl-dot { left: 16px; }
+    .tl-content,.tl-row.left .tl-content { width: 100%; margin: 0 0 0 2.5rem; text-align: left; }
+    .mockup-trio, .mockup-pair { grid-template-columns: 1fr; }
+    .mockup-img--mobile { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <img src="logo.png" alt="Chocolate Si Logo" class="nav-logo-img">
+    <span class="nav-title">Product Design Case Study</span>
+  </div>
+  <div class="nav-links">
+    <a href="#background">Background</a>
+    <a href="#research">Research</a>
+    <a href="#ia">IA</a>
+    <a href="#system">Design System</a>
+    <a href="#screens">Screens</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none;padding-top:0;">
+  <div class="hero-eyebrow">Product Design Case Study · 2025 — 2026</div>
+  <h1 class="hero-title">The Most <span>Luxurious</span> Flavors,<br>The Healthiest Choice</h1>
+  <p class="hero-sub">End-to-end UX/UI design of a premium chocolate e-commerce brand — a self-initiated product and real business venture, currently in development.</p>
+  <div class="hero-tags">
+    <span class="tag">UX/UI Design</span>
+    <span class="tag">Design System</span>
+    <span class="tag">User Research</span>
+    <span class="tag">Information Architecture</span>
+    <span class="tag">Brand Direction</span>
+    <span class="tag">Product Strategy</span>
+    <span class="tag">RTL / Persian</span>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><label>Project Status</label><span><span class="status-badge"><span class="status-dot"></span>In Development</span></span></div>
+    <div class="hero-meta-item"><label>Project Type</label><span>Self-Initiated Product</span></div>
+    <div class="hero-meta-item"><label>My Role</label><span>Lead Product Designer</span></div>
+    <div class="hero-meta-item"><label>Timeline</label><span>2025 — 2026</span></div>
+    <div class="hero-meta-item"><label>Platform</label><span>Web · Desktop + Mobile</span></div>
+  </div>
+</section>
+
+<main>
+
+<!-- 01 SUMMARY -->
+<section id="summary">
+  <div class="section-eyebrow">01 · Executive Summary</div>
+  <h2>A Real Business.<br>A Real Design Project.</h2>
+  <p>Chocolate Si Cacao (شکلات سی) is a Persian-language online chocolate store targeting two distinct markets: luxury/gift chocolates and healthy/sugar-free chocolates. This is not a client project or a fictional brief — it is a real product and business venture that I conceived, designed, and am actively building toward launch.</p>
+  <p>Having direct access to a chocolate supplier created a rare opportunity: to run a full Product Design process — from market research to developer handoff — in a real commercial context. This case study is an honest account of that process: the decisions made, the trade-offs navigated, and what I learned along the way.</p>
+  <div class="grid-4" style="margin-top:2.5rem;">
+    <div class="stat-card"><div class="stat-num">16</div><div class="stat-label">Design process stages</div></div>
+    <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Primary user personas</div></div>
+    <div class="stat-card"><div class="stat-num">15+</div><div class="stat-label">Screens designed</div></div>
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Core user flows</div></div>
+  </div>
+</section>
+
+<!-- 02 BACKGROUND -->
+<section id="background">
+  <div class="section-eyebrow">02 · Background</div>
+  <h2>Why I Started This Project</h2>
+  <div class="grid-2" style="align-items:start;">
+    <div>
+      <p>After completing two specialist programs at Design Witch Academy and Product Plan Academy, I reached a conclusion: learning product design methodology without applying it in a real environment is insufficient. Most portfolio projects address hypothetical problems that never face real-world constraints.</p>
+      <p>Having direct access to a chocolate supplier created a unique opening. Instead of designing a fictional product, I decided to build a real business and use it as the proving ground for the full product design process.</p>
+      <blockquote>"The best portfolio project is one you actually care about getting right."</blockquote>
+      <p>This project is not a simulation. E-commerce licensing, payment infrastructure, and operational setup are actively being established. The real commercial pressure made every design decision matter more.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="section-eyebrow" style="margin-bottom:0.75rem;">Full Ownership</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">Product Strategy</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">UX Research</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">Market Research</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">User Research</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">Information Architecture</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">User Flows</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">Wireframing</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">UI Design</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">Design System</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;border-bottom:0.5px solid var(--border);">Brand Direction</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;">Prototyping</div>
+          <div style="font-size:13px;color:var(--text-secondary);padding:6px 0;">Dev Handoff</div>
+        </div>
+      </div>
+      <div class="card card-gold">
+        <div class="section-eyebrow" style="margin-bottom:0.5rem;">Tools</div>
+        <p style="font-size:13px;">Figma · FigJam · Notion · AI Tools (ChatGPT, Claude) · Vazirmatn typeface</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROBLEM -->
+<section id="problem">
+  <div class="section-eyebrow">03 · Problem Statement</div>
+  <h2>The Gap in the Iranian Chocolate Market</h2>
+  <div class="grid-2">
+    <div>
+      <p>The Iranian premium chocolate market lacks a dedicated digital presence that simultaneously serves two high-intent buyer segments — gift purchasers seeking luxury presentation, and health-conscious consumers seeking verified sugar-free options.</p>
+      <p>Existing online stores suffer from poor product photography, no filtering systems, minimal ingredient transparency, and checkout experiences that create unnecessary friction. Trust signals are almost universally absent.</p>
+    </div>
+    <div class="card card-gold">
+      <h3>The Core Design Challenge</h3>
+      <p style="font-size:14px;margin-top:0.5rem;">How do you design a single e-commerce experience that serves two psychologically distinct buyers — one driven by emotion and visual appeal, the other by logic and ingredient transparency — without compromising the premium feel for either?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PROCESS -->
+<section id="process">
+  <div class="section-eyebrow">04 · Design Process</div>
+  <h2>16 Stages, Zero to Ready</h2>
+  <p>The project followed a structured product design methodology — not a theoretical template, but a decision chain where each stage fed the next.</p>
+  <div class="process-steps">
+    <div class="step"><div class="step-num">01</div><div class="step-title">Project Definition</div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-title">Competitive Analysis</div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-title">Market Research</div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-title">User Research</div></div>
+    <div class="step"><div class="step-num">05</div><div class="step-title">Persona Creation</div></div>
+    <div class="step"><div class="step-num">06</div><div class="step-title">Empathy Mapping</div></div>
+    <div class="step"><div class="step-num">07</div><div class="step-title">Customer Journey</div></div>
+    <div class="step"><div class="step-num">08</div><div class="step-title">Product Strategy</div></div>
+    <div class="step"><div class="step-num">09</div><div class="step-title">Information Architecture</div></div>
+    <div class="step"><div class="step-num">10</div><div class="step-title">User Flows</div></div>
+    <div class="step"><div class="step-num">11</div><div class="step-title">Wireframing</div></div>
+    <div class="step"><div class="step-num">12</div><div class="step-title">Design System</div></div>
+    <div class="step"><div class="step-num">13</div><div class="step-title">High-Fidelity UI</div></div>
+    <div class="step"><div class="step-num">14</div><div class="step-title">Prototyping</div></div>
+    <div class="step"><div class="step-num">15</div><div class="step-title">Dev Handoff</div></div>
+    <div class="step"><div class="step-num">16</div><div class="step-title">Launch Prep</div></div>
+  </div>
+</section>
+
+<!-- 05 RESEARCH -->
+<section id="research">
+  <div class="section-eyebrow">05 · Research</div>
+  <h2>Two Markets. Two Buying Mindsets.</h2>
+  <p>The central research finding: luxury chocolate buyers purchase emotionally; healthy chocolate buyers purchase logically. This fundamental difference shaped every IA and UI decision.</p>
+  <div class="grid-2" style="margin-top:2rem;">
+    <div class="card">
+      <div class="persona-tag tag-luxury" style="display:inline-block;margin-bottom:1rem;">🎁 Luxury Buyers</div>
+      <h3>Emotional Decision-Making</h3>
+      <ul style="list-style:none;margin-top:1rem;">
+        <li style="padding:8px 0;border-bottom:0.5px solid var(--border);font-size:14px;color:var(--text-secondary);">Packaging decides before price</li>
+        <li style="padding:8px 0;border-bottom:0.5px solid var(--border);font-size:14px;color:var(--text-secondary);">Gift occasions are the primary purchase trigger</li>
+        <li style="padding:8px 0;border-bottom:0.5px solid var(--border);font-size:14px;color:var(--text-secondary);">Visual appeal directly influences conversion</li>
+        <li style="padding:8px 0;font-size:14px;color:var(--text-secondary);">Brand trust is established quickly — or not at all</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="persona-tag tag-healthy" style="display:inline-block;margin-bottom:1rem;">🌿 Healthy Buyers</div>
+      <h3>Logical Decision-Making</h3>
+      <ul style="list-style:none;margin-top:1rem;">
+        <li style="padding:8px 0;border-bottom:0.5px solid var(--border);font-size:14px;color:var(--text-secondary);">Ingredient transparency is the first trust signal</li>
+        <li style="padding:8px 0;border-bottom:0.5px solid var(--border);font-size:14px;color:var(--text-secondary);">Skeptical of vague "healthy" claims</li>
+        <li style="padding:8px 0;border-bottom:0.5px solid var(--border);font-size:14px;color:var(--text-secondary);">Higher likelihood of becoming repeat customers</li>
+        <li style="padding:8px 0;font-size:14px;color:var(--text-secondary);">Actively seek detailed nutritional information</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:3rem;">
+    <h3 style="margin-bottom:1rem;">Competitive Analysis — Opportunities Identified</h3>
+    <table class="journey-table">
+      <thead><tr><th>Area</th><th>Competitor Status</th><th>Our Opportunity</th></tr></thead>
+      <tbody>
+        <tr><td>Product Filtering</td><td>Most stores have weak or no filtering</td><td>Multi-layer filter: type, flavor, occasion, price range</td></tr>
+        <tr><td>Ingredient Clarity</td><td>Short, generic product descriptions</td><td>Dedicated "Ingredients" tab on every product page</td></tr>
+        <tr><td>Gift Experience</td><td>No gift personalization options</td><td>Full Gift Purchase flow with personalized card</td></tr>
+        <tr><td>Mobile UX</td><td>Mobile designs are typically secondary</td><td>Mobile-first from day one with defined card states</td></tr>
+        <tr><td>Trust Building</td><td>Low-quality product imagery</td><td>Dark-luxe photography with strong brand storytelling</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 06 PERSONAS -->
+<section id="personas">
+  <div class="section-eyebrow">06 · User Personas</div>
+  <h2>Two Users. Two Worlds.</h2>
+  <div style="display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem;">
+    <div class="persona">
+      <div class="persona-avatar">👨</div>
+      <div>
+        <div class="persona-tag tag-luxury">Luxury Buyer</div>
+        <h3>Reza — 27, Office Employee</h3>
+        <p style="font-size:14px;margin-top:0.5rem;">Looking for a high-presentation gift. Price is secondary — what matters is that the gift looks impressive. Makes decisions fast if the site creates immediate trust through visual quality.</p>
+        <div class="grid-2" style="margin-top:1rem;gap:1rem;">
+          <div>
+            <div style="font-size:11px;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Goals</div>
+            <ul style="list-style:none;font-size:13px;color:var(--text-secondary);">
+              <li style="padding:4px 0;">✦ Find a visually impressive gift</li>
+              <li style="padding:4px 0;">✦ Fast, reliable delivery</li>
+              <li style="padding:4px 0;">✦ Luxury-quality packaging</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#E63946;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Pain Points</div>
+            <ul style="list-style:none;font-size:13px;color:var(--text-secondary);">
+              <li style="padding:4px 0;">⚠ Fear of cheap-looking packaging</li>
+              <li style="padding:4px 0;">⚠ Uncertainty around delivery timing</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:1rem;padding:10px 14px;background:rgba(200,155,60,0.05);border-radius:var(--radius-sm);border:0.5px solid var(--border-gold);">
+          <span style="font-size:12px;color:var(--text-muted);">Design response: </span>
+          <span style="font-size:12px;color:var(--text-secondary);">High-quality photography + packaging showcase + trust signals above the fold</span>
+        </div>
+      </div>
+    </div>
+    <div class="persona">
+      <div class="persona-avatar">👩</div>
+      <div>
+        <div class="persona-tag tag-healthy">Healthy Buyer</div>
+        <h3>Maryam — 32, Health-Conscious Consumer</h3>
+        <p style="font-size:14px;margin-top:0.5rem;">Reads nutritional labels. Skeptical of "sugar-free" claims until she sees proof. Once trust is earned, she becomes a loyal repeat customer.</p>
+        <div class="grid-2" style="margin-top:1rem;gap:1rem;">
+          <div>
+            <div style="font-size:11px;color:#2BB673;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Goals</div>
+            <ul style="list-style:none;font-size:13px;color:var(--text-secondary);">
+              <li style="padding:4px 0;">✦ Genuinely sugar-free products</li>
+              <li style="padding:4px 0;">✦ Full ingredient transparency</li>
+              <li style="padding:4px 0;">✦ Reliable repeat purchasing</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#E63946;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Pain Points</div>
+            <ul style="list-style:none;font-size:13px;color:var(--text-secondary);">
+              <li style="padding:4px 0;">⚠ Distrust of health claims</li>
+              <li style="padding:4px 0;">⚠ Fear of poor taste</li>
+              <li style="padding:4px 0;">⚠ Vague product information</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:1rem;padding:10px 14px;background:rgba(43,182,115,0.05);border-radius:var(--radius-sm);border:0.5px solid rgba(43,182,115,0.2);">
+          <span style="font-size:12px;color:var(--text-muted);">Design response: </span>
+          <span style="font-size:12px;color:var(--text-secondary);">Dedicated "Ingredients" tab + "Healthy" category filter + clear label on listing cards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 JOURNEY -->
+<section>
+  <div class="section-eyebrow">07 · Customer Journey</div>
+  <h2>Five Stages. One Goal.</h2>
+  <table class="journey-table">
+    <thead><tr><th>Stage</th><th>User Feeling</th><th>Touchpoint</th><th>Design Opportunity</th></tr></thead>
+    <tbody>
+      <tr><td>Awareness</td><td>"What looks interesting?"</td><td>Social media / Search</td><td>Strong visual storytelling</td></tr>
+      <tr><td>Consideration</td><td>"Can I trust this brand?"</td><td>Homepage / About</td><td>Trust signals + brand narrative</td></tr>
+      <tr><td>Evaluation</td><td>"Is this right for me?"</td><td>Product page + Filters</td><td>Full details + reviews + ingredients</td></tr>
+      <tr><td>Purchase</td><td>"Let me get this done."</td><td>Cart / Checkout</td><td>Minimum possible friction</td></tr>
+      <tr><td>Repeat Purchase</td><td>"I want to try another."</td><td>Email / Account</td><td>Order history + easy re-rating</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 08 USER FLOWS -->
+<section>
+  <div class="section-eyebrow">08 · User Flows</div>
+  <h2>Three Core Flows</h2>
+  <p>Based on research, three flows were prioritized covering approximately 80% of all purchase scenarios.</p>
+  <div style="display:flex;flex-direction:column;gap:1.25rem;margin-top:2rem;">
+    <div class="card">
+      <div class="section-eyebrow" style="margin-bottom:0.9rem;">Flow 01 — Quick Purchase</div>
+      <div class="flow-diagram">
+        <div class="flow-node hl">Home</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Category</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Product</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Cart</div><div class="flow-arrow">→</div>
+        <div class="flow-node hl">Checkout</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-eyebrow" style="margin-bottom:0.9rem;">Flow 02 — Gift Purchase</div>
+      <div class="flow-diagram">
+        <div class="flow-node hl">Home</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Gift Collection</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Card Personalization</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Cart</div><div class="flow-arrow">→</div>
+        <div class="flow-node hl">Checkout</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-eyebrow" style="margin-bottom:0.9rem;">Flow 03 — Healthy Purchase</div>
+      <div class="flow-diagram">
+        <div class="flow-node hl">Home</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Healthy Category</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Filters</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Product</div><div class="flow-arrow">→</div>
+        <div class="flow-node hl">Checkout</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 IA -->
+<section id="ia">
+  <div class="section-eyebrow">09 · Information Architecture</div>
+  <h2>Sitemap — Optimized Structure</h2>
+  <p>IA was evaluated against discoverability, conversion, trust, SEO, and scalability. Key decision: Account as a fully independent section, and explicit separation of gift vs. standard purchase paths.</p>
+  <div style="margin-top:2rem;">
+    <div class="ia-root">Chocolate Si Cacao</div>
+    <div class="ia-branches">
+      <div class="ia-branch">
+        <div class="ia-branch-label">Primary Nav</div>
+        <div class="ia-leaf">Home</div>
+        <div class="ia-leaf">Products</div>
+        <div class="ia-leaf">Luxury Chocolate</div>
+        <div class="ia-leaf">Healthy Chocolate</div>
+        <div class="ia-leaf">Blog / Magazine</div>
+        <div class="ia-leaf">About Us</div>
+        <div class="ia-leaf">Contact</div>
+      </div>
+      <div class="ia-branch">
+        <div class="ia-branch-label">Category Layer</div>
+        <div class="ia-leaf">Luxury / Gift</div>
+        <div class="ia-leaf">Healthy / Sugar-Free</div>
+        <div class="ia-leaf">→ Filter: Flavor</div>
+        <div class="ia-leaf">→ Filter: Price Range</div>
+        <div class="ia-leaf">→ Filter: Occasion</div>
+        <div class="ia-leaf">→ Sort Options</div>
+      </div>
+      <div class="ia-branch">
+        <div class="ia-branch-label">Product Page</div>
+        <div class="ia-leaf">Image Gallery</div>
+        <div class="ia-leaf">Price + Quantity</div>
+        <div class="ia-leaf">Description Tab</div>
+        <div class="ia-leaf">Ingredients Tab</div>
+        <div class="ia-leaf">Reviews Tab</div>
+        <div class="ia-leaf">Related Products</div>
+      </div>
+      <div class="ia-branch">
+        <div class="ia-branch-label">User Account</div>
+        <div class="ia-leaf">Profile</div>
+        <div class="ia-leaf">Saved Addresses</div>
+        <div class="ia-leaf">Order History</div>
+        <div class="ia-leaf">Liked Products</div>
+        <div class="ia-leaf">My Reviews</div>
+      </div>
+      <div class="ia-branch">
+        <div class="ia-branch-label">Checkout</div>
+        <div class="ia-leaf">Cart</div>
+        <div class="ia-leaf">Delivery Address</div>
+        <div class="ia-leaf">Payment Method</div>
+        <div class="ia-leaf">Order Confirmation</div>
+      </div>
+      <div class="ia-branch">
+        <div class="ia-branch-label">Content / SEO</div>
+        <div class="ia-leaf">Chocolate Magazine</div>
+        <div class="ia-leaf">Gift Guides</div>
+        <div class="ia-leaf">Dark Choc Benefits</div>
+        <div class="ia-leaf">FAQ</div>
+        <div class="ia-leaf">Trust Pages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 DESIGN PRINCIPLES -->
+<section>
+  <div class="section-eyebrow">10 · Design Principles</div>
+  <h2>Five Guiding Principles</h2>
+  <div class="grid-3" style="margin-top:2rem;">
+    <div class="card card-gold">
+      <div style="font-size:2rem;margin-bottom:1rem;">🌑</div>
+      <h3>Minimal & Premium</h3>
+      <p style="font-size:14px;">Deep black as the primary canvas. Every element must earn its place. Gold is reserved for emphasis moments, not decoration.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:2rem;margin-bottom:1rem;">🖼</div>
+      <h3>Product First</h3>
+      <p style="font-size:14px;">Photography leads. Images must convey the tactile feeling of the product — dark, cinematic, real. No stock-photo energy.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:2rem;margin-bottom:1rem;">🤝</div>
+      <h3>Trust by Design</h3>
+      <p style="font-size:14px;">Trust is built through detail: real reviews, transparent ingredients, clear delivery information. Never hidden, never vague.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:2rem;margin-bottom:1rem;">⚡</div>
+      <h3>Fast Decisions</h3>
+      <p style="font-size:14px;">Homepage to checkout in the fewest clicks possible. Every screen must make the next step obvious.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:2rem;margin-bottom:1rem;">🌐</div>
+      <h3>RTL Native</h3>
+      <p style="font-size:14px;">Designed right-to-left from day one — not adapted after the fact. Layout, flow, and type hierarchy optimized for the Persian reader.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:2rem;margin-bottom:1rem;">♿</div>
+      <h3>Accessible Dark UI</h3>
+      <p style="font-size:14px;">Dark UI done poorly sacrifices accessibility. Contrast ratios were verified across every component and state throughout the system.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 DESIGN SYSTEM -->
+<section id="system">
+  <div class="section-eyebrow">11 · Design System</div>
+  <h2>Vazirmatn + The Gold Spectrum</h2>
+
+  <div class="card" style="margin-top:2rem;">
+    <h3>Typography — Vazirmatn</h3>
+    <p style="font-size:14px;margin-top:0.5rem;margin-bottom:1.5rem;">Vazirmatn was chosen for strategic reasons, not purely aesthetic ones. The typeface delivers exceptional Persian readability, a modern minimal character, strong performance across breakpoints, and carries no licensing dependency as an open-source font.</p>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:11px;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Why Vazirmatn</div>
+        <ul style="list-style:none;font-size:13px;color:var(--text-secondary);">
+          <li style="padding:5px 0;border-bottom:0.5px solid var(--border);">Exceptional readability in Persian text</li>
+          <li style="padding:5px 0;border-bottom:0.5px solid var(--border);">Modern, minimal visual character</li>
+          <li style="padding:5px 0;border-bottom:0.5px solid var(--border);">Strong performance across desktop and mobile</li>
+          <li style="padding:5px 0;">Open-source — no licensing dependency</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Type Scale</div>
+        <div class="type-row"><span class="type-label">Display</span><span style="font-size:30px;font-weight:700;">Chocolate Si</span></div>
+        <div class="type-row"><span class="type-label">H1</span><span style="font-size:22px;font-weight:700;">Page Title</span></div>
+        <div class="type-row"><span class="type-label">H2</span><span style="font-size:18px;font-weight:600;">Section Header</span></div>
+        <div class="type-row"><span class="type-label">Body</span><span style="font-size:15px;color:var(--text-secondary);">Product Description</span></div>
+        <div class="type-row"><span class="type-label">Caption</span><span style="font-size:12px;color:var(--text-muted);">Supporting Detail</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <h3 style="margin-bottom:1.5rem;">Color System</h3>
+    <div style="margin-bottom:2rem;">
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:1rem;">Primary — Gold Spectrum (luxury, CTAs, emphasis)</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#FFF1C7;"></div><span>#FFF1C7 · 100</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#E6C77A;"></div><span>#E6C77A · 300</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#C89B3C;outline:2px solid rgba(255,255,255,0.3);outline-offset:2px;"></div><span>#C89B3C · 500 ★</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#6B3E1E;"></div><span>#6B3E1E · 700</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#3A2415;"></div><span>#3A2415 · 900</span></div>
+      </div>
+    </div>
+    <div style="margin-bottom:2rem;">
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:1rem;">Secondary — Green Spectrum (healthy category, success)</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#DFF5EC;"></div><span>#DFF5EC · 100</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#7DD8B0;"></div><span>#7DD8B0 · 300</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#2BB673;outline:2px solid rgba(255,255,255,0.3);outline-offset:2px;"></div><span>#2BB673 · 500 ★</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#145C44;"></div><span>#145C44 · 700</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#0F2E22;"></div><span>#0F2E22 · 900</span></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:1rem;">Neutral — Dark Spectrum (backgrounds, text, borders)</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#0F0F10;border:0.5px solid rgba(255,255,255,0.1);"></div><span>#0F0F10 · 900</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#18181B;"></div><span>#18181B · 800</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#222226;"></div><span>#222226 · 700</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#606068;"></div><span>#606068 · 500</span></div>
+        <div class="color-chip-wrap"><div class="color-chip" style="background:#F5F5F0;"></div><span>#F5F5F0 · 100</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <h3 style="margin-bottom:1.5rem;">Key Components</h3>
+    <div class="grid-3">
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Category Tags</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span class="persona-tag tag-luxury" style="display:inline-block;width:fit-content;">Luxury</span>
+          <span class="persona-tag tag-healthy" style="display:inline-block;width:fit-content;">Healthy</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Buttons</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button style="background:var(--gold);color:#0F0F10;border:none;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:Inter;">Add to Cart</button>
+          <button style="background:transparent;color:var(--text-primary);border:0.5px solid var(--border);padding:10px 20px;border-radius:8px;font-size:13px;cursor:pointer;font-family:Inter;">View More</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Search Input</div>
+        <input type="text" placeholder="Search products..." style="width:100%;background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text-primary);font-size:13px;outline:none;font-family:Inter;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 SCREENS -->
+<section id="screens">
+  <div class="section-eyebrow">12 · Final UI — Key Screens</div>
+  <h2>Design in Practice</h2>
+  <p>Each screen was shaped by the research decisions and design principles defined earlier — not by aesthetic preference alone.</p>
+
+  <!-- HOMEPAGE — full width -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">01</span>
+      <div>
+        <div class="mockup-title">Homepage</div>
+        <div class="mockup-desc">Hero with two clear CTAs — "Choose Chocolates" and "Chocolate Gifts" — immediately bifurcating the two primary user paths. Bestsellers section and four core value pillars build trust before scrolling.</div>
+      </div>
+    </div>
+    <img class="mockup-img" src="Home_Page.png" alt="Homepage">
+  </div>
+
+  <!-- SHOP + FILTER — full width -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">02</span>
+      <div>
+        <div class="mockup-title">Shop + Filter</div>
+        <div class="mockup-desc">3-column product grid with persistent sidebar filters — category (Luxury / Healthy), price range slider, and flavor type. Sort dropdown above the grid. Designed to serve Maryam's need for precise filtering.</div>
+      </div>
+    </div>
+    <img class="mockup-img" src="Shop.png" alt="Shop">
+  </div>
+
+  <!-- PRODUCT DETAIL — 3 tabs side by side -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">03</span>
+      <div>
+        <div class="mockup-title">Product Detail Page — Three Tabs</div>
+        <div class="mockup-desc">A single product page serves both personas. The three-tab structure (Description · Ingredients · Reviews) lets each user type access exactly what they need without hunting. The "Ingredients" tab was a direct response to Maryam's distrust of vague health claims.</div>
+      </div>
+    </div>
+    <div class="mockup-trio">
+      <div class="mockup-trio-item">
+        <img src="Product_Deatil.png" alt="Product Detail - Description">
+        <div class="mockup-trio-label">Description</div>
+      </div>
+      <div class="mockup-trio-item">
+        <img src="Product_Deatil-1.png" alt="Product Detail - Ingredients">
+        <div class="mockup-trio-label">Ingredients</div>
+      </div>
+      <div class="mockup-trio-item">
+        <img src="Product_Deatil-2.png" alt="Product Detail - Reviews">
+        <div class="mockup-trio-label">Reviews</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART — full width -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">04</span>
+      <div>
+        <div class="mockup-title">Cart — Slide-over Panel</div>
+        <div class="mockup-desc">Cart opens as a right-side overlay, keeping the user on the product page. Full order summary with quantity controls, item thumbnails, total price, and a single "Finalize Purchase" CTA. Designed to minimize interruption to the browsing flow.</div>
+      </div>
+    </div>
+    <img class="mockup-img" src="Cart.png" alt="Cart">
+  </div>
+
+  <!-- SEARCH — full width -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">05</span>
+      <div>
+        <div class="mockup-title">Search</div>
+        <div class="mockup-desc">Global search accessible from the nav. The empty state uses a centered icon and clear placeholder copy. Inline autocomplete shows category-tagged suggestions (Luxury / Healthy) in real time as the user types.</div>
+      </div>
+    </div>
+    <img class="mockup-img" src="Search.png" alt="Search">
+  </div>
+
+  <!-- PRODUCT CARDS — full width -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">06</span>
+      <div>
+        <div class="mockup-title">Product Card States</div>
+        <div class="mockup-desc">Default and hover states for product cards. On hover, the product image dims slightly and a gold cart icon appears as an overlay — allowing quick add-to-cart without navigating to the product page. Category tag is persistent in both states.</div>
+      </div>
+    </div>
+    <img class="mockup-img" src="Card_Sho_.png" alt="Product Card States">
+  </div>
+
+  <!-- BLOG — full width -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">07</span>
+      <div>
+        <div class="mockup-title">Magazine / Blog</div>
+        <div class="mockup-desc">SEO-driven content hub supporting long-term organic traffic. Covers brand stories, dark chocolate health benefits, gift guides, and behind-the-scenes content. Three-column article grid with hero banner and category tags.</div>
+      </div>
+    </div>
+    <img class="mockup-img" src="Blog.png" alt="Blog">
+  </div>
+
+  <!-- ABOUT US — full width -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">08</span>
+      <div>
+        <div class="mockup-title">About Us</div>
+        <div class="mockup-desc">Brand story with cinematic visuals, four value pillars (Premium Ingredients · Elegant Packaging · Sugar-Free Options · Fast Delivery), and an FAQ accordion. A trust-building page designed to convert skeptical first-time visitors.</div>
+      </div>
+    </div>
+    <img class="mockup-img" src="About_US.png" alt="About Us">
+  </div>
+
+  <!-- CONTACT — full width -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">09</span>
+      <div>
+        <div class="mockup-title">Contact Us</div>
+        <div class="mockup-desc">Contact details (email, phone with operating hours, physical address + map link) alongside a structured message form. Designed to be warm and accessible — reinforcing the brand's human side.</div>
+      </div>
+    </div>
+    <img class="mockup-img" src="Contact_Us.png" alt="Contact Us">
+  </div>
+
+  <!-- ADDRESS — pair -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">10</span>
+      <div>
+        <div class="mockup-title">Address Management</div>
+        <div class="mockup-desc">Saved addresses with labeled categories (Home, Work). Two parallel paths to add a new address: pin-drop on an interactive map, or manual text entry. Reduces delivery friction — a key pain point for both personas.</div>
+      </div>
+    </div>
+    <div class="mockup-pair">
+      <div class="mockup-pair-item">
+        <img src="Address.png" alt="Address List">
+        <div class="mockup-trio-label">Saved Addresses</div>
+      </div>
+      <div class="mockup-pair-item">
+        <img src="Address-1.png" alt="Map Modal">
+        <div class="mockup-trio-label">Map Selection Modal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT — trio -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">11</span>
+      <div>
+        <div class="mockup-title">Account Area</div>
+        <div class="mockup-desc">Three core account screens support post-purchase engagement. Order History enables Maryam's repeat purchasing loop. Liked Products serves as a wishlist for comparison. Review Submission drives the social proof cycle that builds trust for new visitors.</div>
+      </div>
+    </div>
+    <div class="mockup-trio">
+      <div class="mockup-trio-item">
+        <img src="Order_History.png" alt="Order History">
+        <div class="mockup-trio-label">Order History</div>
+      </div>
+      <div class="mockup-trio-item">
+        <img src="Like_Products.png" alt="Liked Products">
+        <div class="mockup-trio-label">Liked Products</div>
+      </div>
+      <div class="mockup-trio-item">
+        <img src="Comment.png" alt="Reviews">
+        <div class="mockup-trio-label">Review Submission</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE CARDS — full width -->
+  <div class="mockup-block">
+    <div class="mockup-meta">
+      <span class="mockup-num">12</span>
+      <div>
+        <div class="mockup-title">Mobile Product Cards</div>
+        <div class="mockup-desc">Mobile-optimized product cards in default and hover states. Category tag, product name, and price remain legible at small sizes. The hover state reveals a gold cart overlay — consistent with the desktop experience.</div>
+      </div>
+    </div>
+    <img class="mockup-img mockup-img--mobile" src="Prime_Card.png" alt="Mobile Product Cards">
+  </div>
+
+</section>
+
+<!-- 13 AI -->
+<section id="ai">
+  <div class="section-eyebrow">13 · AI-Assisted Design Process</div>
+  <h2>AI as a Design Collaborator</h2>
+  <div class="ai-card">
+    <p style="margin-bottom:1.5rem;">Throughout this project, AI tools were used as a thinking accelerator — not a replacement for design judgment. Every design decision was made by me. AI made it possible to do more in less time, with higher quality of exploration at each stage.</p>
+    <div class="grid-3" style="gap:1rem;">
+      <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;border:0.5px solid var(--border);">
+        <div style="font-size:20px;margin-bottom:8px;">🔍</div>
+        <h3 style="font-size:14px;margin-bottom:6px;">Research Synthesis</h3>
+        <p style="font-size:13px;">Summarizing competitor findings, identifying behavioral patterns, and prioritizing pain points from secondary research</p>
+      </div>
+      <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;border:0.5px solid var(--border);">
+        <div style="font-size:20px;margin-bottom:8px;">💡</div>
+        <h3 style="font-size:14px;margin-bottom:6px;">Ideation Support</h3>
+        <p style="font-size:13px;">Rapid exploration of IA alternatives, hypothesis validation, and generating interview question frameworks</p>
+      </div>
+      <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;border:0.5px solid var(--border);">
+        <div style="font-size:20px;margin-bottom:8px;">✍</div>
+        <h3 style="font-size:14px;margin-bottom:6px;">UX Writing</h3>
+        <p style="font-size:13px;">Proposing UI copy, microcopy, error messages, and onboarding content with a consistent brand voice throughout</p>
+      </div>
+      <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;border:0.5px solid var(--border);">
+        <div style="font-size:20px;margin-bottom:8px;">🗂</div>
+        <h3 style="font-size:14px;margin-bottom:6px;">Information Structuring</h3>
+        <p style="font-size:13px;">Organizing the sitemap, reviewing user flow logic, and identifying potential bottlenecks before wireframing</p>
+      </div>
+      <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;border:0.5px solid var(--border);">
+        <div style="font-size:20px;margin-bottom:8px;">📝</div>
+        <h3 style="font-size:14px;margin-bottom:6px;">Documentation</h3>
+        <p style="font-size:13px;">Helping prepare handoff annotations, explaining design rationale for the dev team, and structuring this case study</p>
+      </div>
+      <div style="background:var(--bg-secondary);border-radius:var(--radius-md);padding:1.25rem;border:0.5px solid var(--border);">
+        <div style="font-size:20px;margin-bottom:8px;">⚡</div>
+        <h3 style="font-size:14px;margin-bottom:6px;">Iteration Speed</h3>
+        <p style="font-size:13px;">What previously took days to iterate now happened in hours — but every final decision was validated through design judgment</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 TIMELINE -->
+<section id="timeline">
+  <div class="section-eyebrow">14 · Project Timeline</div>
+  <h2>2025 — 2026</h2>
+  <p>From initial research through to development handoff and launch preparation — a complete end-to-end product design journey.</p>
+
+  <div class="timeline-section">
+    <div class="tl-line"></div>
+
+    <!-- Jan 2025 -->
+    <div class="tl-row left">
+      <div class="tl-dot done"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-done">✓ Completed</div>
+        <div class="tl-date">January 2025</div>
+        <div class="tl-title">Project Kickoff & Discovery</div>
+        <div class="tl-desc">Defined project scope, business goals, and supplier relationship. Began competitive analysis of Iranian e-commerce chocolate market.</div>
+      </div>
+    </div>
+
+    <!-- Feb 2025 -->
+    <div class="tl-row right">
+      <div class="tl-dot done"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-done">✓ Completed</div>
+        <div class="tl-date">February 2025</div>
+        <div class="tl-title">Market & User Research</div>
+        <div class="tl-desc">Conducted market research across luxury and healthy chocolate segments. Identified two distinct buyer mindsets: emotional (gift) vs. logical (health). Built empathy maps and customer journey maps.</div>
+      </div>
+    </div>
+
+    <!-- Mar 2025 -->
+    <div class="tl-row left">
+      <div class="tl-dot done"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-done">✓ Completed</div>
+        <div class="tl-date">March 2025</div>
+        <div class="tl-title">Personas & Product Strategy</div>
+        <div class="tl-desc">Finalized Reza and Maryam personas. Defined product strategy, feature priority, and the core principle of serving both segments from a single unified experience.</div>
+      </div>
+    </div>
+
+    <!-- Apr 2025 -->
+    <div class="tl-row right">
+      <div class="tl-dot done"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-done">✓ Completed</div>
+        <div class="tl-date">April 2025</div>
+        <div class="tl-title">Information Architecture & User Flows</div>
+        <div class="tl-desc">Built the complete sitemap with 6 primary branches. Defined three core user flows: Quick Purchase, Gift Purchase, and Healthy Purchase. Validated flow logic before wireframing.</div>
+      </div>
+    </div>
+
+    <!-- May 2025 -->
+    <div class="tl-row left">
+      <div class="tl-dot done"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-done">✓ Completed</div>
+        <div class="tl-date">May 2025</div>
+        <div class="tl-title">Wireframing</div>
+        <div class="tl-desc">Low and mid-fidelity wireframes for all 15+ screens. Key decisions: slide-over cart panel, three-tab product page structure, and sidebar filter layout. Structure locked before visual design began.</div>
+      </div>
+    </div>
+
+    <!-- Jun–Jul 2025 -->
+    <div class="tl-row right">
+      <div class="tl-dot done"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-done">✓ Completed</div>
+        <div class="tl-date">June — July 2025</div>
+        <div class="tl-title">Design System Creation</div>
+        <div class="tl-desc">Built the complete design system: Vazirmatn type scale, gold/green/neutral color tokens, component library (buttons, inputs, cards, tags), and RTL layout rules. All components documented with states.</div>
+      </div>
+    </div>
+
+    <!-- Aug–Sep 2025 -->
+    <div class="tl-row left">
+      <div class="tl-dot done"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-done">✓ Completed</div>
+        <div class="tl-date">August — September 2025</div>
+        <div class="tl-title">High-Fidelity UI Design</div>
+        <div class="tl-desc">Designed all final screens applying the design system consistently. Homepage, shop, product detail (3 tabs), cart, search, blog, about, contact, address, account pages, and mobile card states.</div>
+      </div>
+    </div>
+
+    <!-- Oct 2025 -->
+    <div class="tl-row right">
+      <div class="tl-dot done"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-done">✓ Completed</div>
+        <div class="tl-date">October 2025</div>
+        <div class="tl-title">Prototyping & Interactions</div>
+        <div class="tl-desc">Built interactive Figma prototype covering all three core flows with realistic interactions: cart slide-over, tab switching, gallery navigation, search dropdown, and map modal.</div>
+      </div>
+    </div>
+
+    <!-- Nov 2025 -->
+    <div class="tl-row left">
+      <div class="tl-dot done"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-done">✓ Completed</div>
+        <div class="tl-date">November 2025</div>
+        <div class="tl-title">Developer Handoff</div>
+        <div class="tl-desc">Delivered annotated Figma files, design token reference, component state documentation, interaction notes, RTL specifications, and exported assets to the development team.</div>
+      </div>
+    </div>
+
+    <!-- Dec 2025 – Feb 2026 -->
+    <div class="tl-row right">
+      <div class="tl-dot wip"></div>
+      <div class="tl-content" style="border-color:var(--border-gold);">
+        <div class="tl-badge badge-wip">● In Progress</div>
+        <div class="tl-date">December 2025 — February 2026</div>
+        <div class="tl-title">Development Implementation</div>
+        <div class="tl-desc">Website is currently being built by the technical team. Design QA reviews are ongoing to ensure fidelity between Figma files and the live implementation.</div>
+      </div>
+    </div>
+
+    <!-- Jan–Mar 2026 -->
+    <div class="tl-row left">
+      <div class="tl-dot wip"></div>
+      <div class="tl-content" style="border-color:var(--border-gold);">
+        <div class="tl-badge badge-wip">● In Progress</div>
+        <div class="tl-date">January — March 2026</div>
+        <div class="tl-title">Legal & Business Infrastructure</div>
+        <div class="tl-desc">E-commerce licensing, trust certificates, payment gateway setup, and operational infrastructure being established in parallel with development.</div>
+      </div>
+    </div>
+
+    <!-- Q2 2026 -->
+    <div class="tl-row right">
+      <div class="tl-dot plan"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-plan">◌ Planned</div>
+        <div class="tl-date">Q2 — Q3 2026</div>
+        <div class="tl-title">Soft Launch & Validation</div>
+        <div class="tl-desc">Limited launch to initial customers. Collect real usage data, run usability tests, analyze cart abandonment, and iterate on the experience before full public launch.</div>
+      </div>
+    </div>
+
+    <!-- Q3 2026 -->
+    <div class="tl-row left">
+      <div class="tl-dot plan"></div>
+      <div class="tl-content">
+        <div class="tl-badge badge-plan">◌ Planned</div>
+        <div class="tl-date">Q3 — Q4 2026</div>
+        <div class="tl-title">Official Public Launch</div>
+        <div class="tl-desc">Full public launch following successful soft launch validation. Activation of marketing channels, content strategy, and loyalty program design.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 KEY LEARNINGS -->
+<section>
+  <div class="section-eyebrow">15 · Key Learnings</div>
+  <h2>What This Project Taught Me</h2>
+  <div class="grid-2" style="margin-top:2rem;">
+    <div class="card">
+      <h3>1. Design without stakes is lower quality</h3>
+      <p style="font-size:14px;">When the product genuinely needs to sell, design decisions carry different weight. Real commercial pressure consistently raised the depth of thinking at every stage.</p>
+    </div>
+    <div class="card">
+      <h3>2. Two personas = two parallel products</h3>
+      <p style="font-size:14px;">Finding shared architecture (trust, image quality, speed) while serving distinct needs (filters, ingredients) was the central design challenge — and the most rewarding one to solve.</p>
+    </div>
+    <div class="card">
+      <h3>3. IA before UI — always</h3>
+      <p style="font-size:14px;">Time invested in information architecture prevented major rework later. Changing IA after UI design is completed is exponentially more expensive in time and quality.</p>
+    </div>
+    <div class="card">
+      <h3>4. AI accelerates; it doesn't replace</h3>
+      <p style="font-size:14px;">AI enabled more exploration in less time. But every design decision required human judgment — AI does not produce that judgment, it surfaces options for you to evaluate.</p>
+    </div>
+    <div class="card">
+      <h3>5. Dark UI demands more discipline</h3>
+      <p style="font-size:14px;">Designing dark-theme for a luxury brand is strategically correct. But contrast and readability require deliberate attention that light-mode design can often mask or forgive.</p>
+    </div>
+    <div class="card">
+      <h3>6. Real constraints are a feature</h3>
+      <p style="font-size:14px;">Legal requirements, supplier relationships, and operational constraints shaped design decisions in ways no hypothetical brief could replicate. That friction is the point.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 ROADMAP -->
+<section id="roadmap">
+  <div class="section-eyebrow">16 · Future Roadmap</div>
+  <h2>What Comes Next</h2>
+  <div class="grid-3" style="margin-top:2rem;">
+    <div class="card card-gold">
+      <div class="section-eyebrow" style="margin-bottom:0.5rem;">Post-Launch</div>
+      <h3>Validation & Iteration</h3>
+      <ul style="list-style:none;font-size:13px;color:var(--text-secondary);margin-top:0.75rem;">
+        <li style="padding:5px 0;">→ Usability testing with real users</li>
+        <li style="padding:5px 0;">→ A/B test homepage hero variant</li>
+        <li style="padding:5px 0;">→ Cart abandonment analysis</li>
+        <li style="padding:5px 0;">→ Heatmap and session recording</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="section-eyebrow" style="margin-bottom:0.5rem;">Short-Term</div>
+      <h3>Experience Enhancements</h3>
+      <ul style="list-style:none;font-size:13px;color:var(--text-secondary);margin-top:0.75rem;">
+        <li style="padding:5px 0;">→ Gift card personalization flow</li>
+        <li style="padding:5px 0;">→ Bulk / corporate ordering</li>
+        <li style="padding:5px 0;">→ Product recommendation engine</li>
+        <li style="padding:5px 0;">→ Loyalty program design</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="section-eyebrow" style="margin-bottom:0.5rem;">Long-Term</div>
+      <h3>Scale & Expansion</h3>
+      <ul style="list-style:none;font-size:13px;color:var(--text-secondary);margin-top:0.75rem;">
+        <li style="padding:5px 0;">→ Native mobile application</li>
+        <li style="padding:5px 0;">→ Product customization features</li>
+        <li style="padding:5px 0;">→ Subscription chocolate boxes</li>
+        <li style="padding:5px 0;">→ B2B portal for retailers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 17 REFLECTION -->
+<section>
+  <div class="section-eyebrow">17 · Reflection</div>
+  <h2>If I Started Over...</h2>
+  <blockquote>"The biggest mistake in a portfolio project is building something that never has to face the real world. This project carried a different kind of risk — and that is exactly what made it more valuable."</blockquote>
+  <div class="grid-2">
+    <div>
+      <p>The most important thing I would do differently: spend the first four weeks conducting real user interviews. Not to confirm my hypotheses, but to hear the things I didn't expect to hear.</p>
+      <p>User research is the one part of the design process that cannot be replaced by secondary research or AI synthesis. Hearing a real user's voice changes how you prioritize features.</p>
+    </div>
+    <div>
+      <p>What this project got right: building something under genuine real-world constraints — limited budget, small team, legal requirements, and the pressure of a real launch target.</p>
+      <p>That kind of project produces learnings that no hypothetical brief can generate. That was the goal from the beginning, and it was achieved.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer style="background:var(--bg-secondary);border-top:0.5px solid var(--border);padding:3.5rem 2.5rem;text-align:center;">
+  <div style="max-width:560px;margin:0 auto;">
+    <img src="logo.png" alt="Chocolate Si Logo" style="height:40px;width:auto;margin-bottom:1rem;opacity:0.9;">
+    <p style="font-size:14px;color:var(--text-muted);">Product Design Case Study · 2025 — 2026</p>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:0.5rem;">Self-initiated product. Currently in development.</p>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:0.5rem;">© 2026 Chocolate Si Cacao. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
